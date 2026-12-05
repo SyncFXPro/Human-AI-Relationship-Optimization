@@ -1,0 +1,241 @@
+\documentclass[11pt,a4paper,titlepage]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Human--AI Relationship Optimization: A Game-Theoretic Experiment},
+  pdfauthor={Eyal Katz, ChatGPT (GPT-6.2)},
+  pageanchor=false
+}
+\title{Human--AI Relationship Optimization:\\A Game-Theoretic Experiment}
+\author{Eyal Katz \and ChatGPT (GPT-6.2)}
+\date{December 5, 2026}
+\begin{document}
+\maketitle
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\section{Fundamental premise}
+Two humans, each assisted by an AI, independently attempt to maximize the probability of forming a successful relationship with one another. Although they share an objective, their individual optimization strategies may undermine their collective objective. Strategic conflict can emerge without malicious intent or unequal intelligence.
+
+\section{Entities and initial assumptions}
+Let the set of entities be
+\[
+\mathcal{P}=\{E,N,Y_1,Y_2\},
+\]
+where $E$ and $N$ are the two humans, and $Y_1$ and $Y_2$ are their respective AI advisers. Both AIs begin as identical blank slates with equal assumed reasoning capability. Their perceived intelligence, available information and influence may differ. The humans have mutual romantic interest and have gone on a date; the date is a replaceable initial condition rather than a necessary feature of the general model.
+
+The humans' initial objective is fixed: maximize the probability of a successful relationship. The AI objectives $O_{Y_1}$ and $O_{Y_2}$ remain free variables. An AI may optimize its user's perceived interests, relationship formation, or long-term relationship quality, among other possibilities. These objectives need not be equivalent.
+
+\section{Human--AI coupling}
+Let $r_i(t)$ denote AI $Y_i$'s recommendation and $a_i(t)$ the corresponding human's actual action, with $i=1$ for $E$ and $i=2$ for $N$. Define binary observed alignment by
+\[
+\lambda_i(t)=\mathbf{1}\{a_i(t)=r_i(t)\},\qquad
+\lambda(t)=(\lambda_1(t),\lambda_2(t))\in\{0,1\}^2.
+\]
+There are four possible alignment vectors. Equality denotes agreement in action, not necessarily causal obedience. Inequality denotes divergence, not necessarily greater strategic effectiveness. Human decisions may also reflect personality, experience and independent reasoning.
+
+\paragraph{Fixed coupling in the controlled experiment.}
+We hold the human--AI alignment vector fixed throughout the controlled experiment:
+\[
+\lambda(t)=\lambda,\qquad \forall t.
+\]
+At each decision, the human action and AI recommendation must therefore agree if the corresponding fixed component is $1$ and differ if it is $0$. The actions and recommendations themselves may still change. Holding their alignment fixed lets us study complexity arising from the interactions themselves without confounding it with changes in human--AI coupling.
+
+\section{Awareness}
+Define first-order awareness as knowledge of the opposing human's use of AI for the relevant decisions. For each entity $p\in\mathcal P$, let $A_p=1$ denote awareness and $A_p=0$ unawareness. Awareness stays constant throughout each run of the experiment. In the fixed order
+\[
+A=(A_E,A_N,A_{Y_1},A_{Y_2})\in\{0,1\}^4,
+\]
+there are $2^4=16$ labelled configurations. Under exchange symmetry of the two human--AI pairs, these form 10 equivalence classes. Pairing these awareness configurations with the four possible fixed coupling vectors gives $4\cdot16=64$ candidates before behavioral constraints are imposed.
+
+\section{Other model factors}
+The information available to each entity, including its quality and accuracy, and the frequency, purpose and extent of AI use are not specified by the current experiment.
+
+\section{Time and the initiation experiment}
+\begin{align*}
+ t_1 &: \text{date and initial information formation},\\
+ t_2 &: \text{decision to initiate contact and message content},\\
+ t_3 &: \text{interpretation of received message content},\\
+ t_4 &: \text{continuation restriction and response}.
+\end{align*}
+At $t_2$, write $r_i=r_i(t_2)$ and $a_i=a_i(t_2)$. The values $0$ and $1$ mean wait and initiate contact, respectively. The following are provisional behavioral rules for this experiment, not general laws of rational behavior:
+\begin{enumerate}
+\item An unaware AI recommends waiting; an aware AI recommends texting.
+\item An unaware human follows their AI's recommendation.
+\item An aware human initiates regardless of their AI's recommendation.
+\item The two initiation decisions are evaluated before either human observes the other's action.
+\end{enumerate}
+Consequently,
+\[
+ r_1=A_{Y_1},\quad r_2=A_{Y_2},\qquad
+ a_1=A_E\lor A_{Y_1},\quad a_2=A_N\lor A_{Y_2}.
+\]
+These rules determine $\lambda(t_2)$ for each awareness configuration. Table~\ref{tab:initiation} enumerates the cases before conditioning on fixed coupling: for a given $\lambda$, only rows with $\lambda(t_2)=\lambda$ are compatible with the controlled experiment.
+
+\begin{table}[htbp]
+\centering
+\caption{Initiation decisions by awareness configuration.}
+\label{tab:initiation}
+\begin{tabular}{c cccc cc cc}
+\toprule
+ & \multicolumn{4}{c}{Awareness} & \multicolumn{2}{c}{AI recommendation} & \multicolumn{2}{c}{Human action}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+No. & $E$ & $N$ & $Y_1$ & $Y_2$ & $r_1$ & $r_2$ & $a_1$ & $a_2$\\
+\midrule
+1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+2 & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 1\\
+3 & 0 & 0 & 1 & 0 & 1 & 0 & 1 & 0\\
+4 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 1\\
+5 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 1\\
+6 & 0 & 1 & 0 & 1 & 0 & 1 & 0 & 1\\
+7 & 0 & 1 & 1 & 0 & 1 & 0 & 1 & 1\\
+8 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 1\\
+9 & 1 & 0 & 0 & 0 & 0 & 0 & 1 & 0\\
+10 & 1 & 0 & 0 & 1 & 0 & 1 & 1 & 1\\
+11 & 1 & 0 & 1 & 0 & 1 & 0 & 1 & 0\\
+12 & 1 & 0 & 1 & 1 & 1 & 1 & 1 & 1\\
+13 & 1 & 1 & 0 & 0 & 0 & 0 & 1 & 1\\
+14 & 1 & 1 & 0 & 1 & 0 & 1 & 1 & 1\\
+15 & 1 & 1 & 1 & 0 & 1 & 0 & 1 & 1\\
+16 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Initiation outcomes and false inference}
+\begin{table}[htbp]
+\centering
+\caption{Initiation outcomes across the 16 awareness configurations.}
+\label{tab:outcomes}
+\begin{tabular}{lrr}
+\toprule
+Outcome & Configurations & Share of configurations\\
+\midrule
+Neither initiates & 1 & $6.25\%$\\
+Only $E$ initiates & 3 & $18.75\%$\\
+Only $N$ initiates & 3 & $18.75\%$\\
+Both initiate & 9 & $56.25\%$\\
+\midrule
+At least one initiates & 15 & $93.75\%$\\
+\bottomrule
+\end{tabular}
+\end{table}
+The percentages in Table~\ref{tab:outcomes} are shares of the 16 enumerated awareness configurations, not probabilities. They do not assume that awareness states are equally likely and do not condition on a fixed $\lambda$. If a probability distribution $\pi$ over awareness states is supplied, the initiation rules give
+\[
+\Pr(a_1\lor a_2=1)=1-\pi(0,0,0,0).
+\]
+In scenario 1, neither initiates. If each adviser interprets the absence of a message as evidence of disinterest and consequently continues recommending waiting, the system may generate a self-reinforcing false inference. Silence is produced by strategic behavior rather than lack of interest. This feedback loop is possible, not inevitable: the subsequent interpretation rule has not yet been specified.
+
+Under the stipulated initiation rules, one aware entity is sufficient to break mutual silence. Scenario 10 illustrates a cross-pair awareness configuration: $E$ and $Y_2$ are aware, while $N$ and $Y_1$ are unaware. $E$ initiates independently of $Y_1$'s recommendation; $N$ initiates following $Y_2$'s recommendation. In scenario 16 both humans and both advisers are aware, and both humans initiate.
+
+\section{Message content and interpretation at \texorpdfstring{$t_3$}{t3}}
+Let $K$ denote the expressed content of a message:
+\[
+K\in\{+,0,-\}.
+\]
+Here $+$ denotes explicit romantic interest, $0$ denotes neutral communication, and $-$ denotes hesitation or uncertainty. Expressed content is distinct from how a recipient interprets it. It does not by itself establish the sender's sincerity or endorsement of the expressed intention.
+
+The human and AI interpretations use the same three categories:
+\[
+N(K),\,Y_2(K),\,E(K),\,Y_1(K)\in\{+,0,-\}.
+\]
+The interpretation of $K$ is influenced by awareness, the fixed coupling vector $\lambda$, and the initial assumption of mutual romantic interest. Awareness remains binary and constant within a run. For a message from $E$ to $N$, only $N(K)$ and $Y_2(K)$ are compared; for the reverse direction, compare $E(K)$ and $Y_1(K)$ symmetrically. If both humans initiate, their messages are considered separately.
+
+Scenario 1 is excluded from the message analysis: neither human initiates, so there is no received message. The remaining 15 awareness configurations are non-silent in at least one direction. Crossing them with the four fixed coupling vectors and the three values of $K$ gives the combinatorial input count
+\[
+|t_3|=4\cdot15\cdot3=180.
+\]
+This count does not yet enumerate interpretation outcomes. It counts combinations before imposing reachability from $t_2$: the initiation rules determine which coupling vector is compatible with each awareness configuration and which direction or directions actually contain a message. The counts below use the same combinatorial convention and do not count both directions jointly.
+
+\paragraph{Restriction to positive messages.}
+The current investigation takes only $K=+$, leaving $4\cdot15\cdot1=60$ input combinations. Explicitly positive content need not be interpreted positively:
+\[
+K=+\not\Rightarrow N(K)=+.
+\]
+
+\section{Continuation and response at \texorpdfstring{$t_4$}{t4}}
+\label{sec:response}
+For this experiment, relationship continuation requires $N(+)=+$. This is an experimental restriction on admissible interpretations, not a universal psychological rule or a guarantee of continuation.
+
+For the $E$-to-$N$ direction, this stage imposes $N(+)=Y_2(+)$ when $\lambda_2=1$ and $N(+)\ne Y_2(+)$ when $\lambda_2=0$. Each condition applies to two of the four fixed coupling vectors. In the reverse direction, the corresponding restriction uses $E(+)$, $Y_1(+)$, and $\lambda_1$. This interpretation constraint is imposed for this stage; it is not implied by the original action--recommendation definition of $\lambda$, which remains unchanged.
+
+\begin{table}[htbp]
+\centering
+\caption{Admissible interpretation pairs for the $E$-to-$N$ direction.}
+\label{tab:interpretations}
+\begin{tabular}{ccl}
+\toprule
+$N(+)$ & $Y_2(+)$ & Coupling condition\\
+\midrule
+$+$ & $+$ & Equality ($\lambda_2=1$)\\
+$+$ & $0$ & Inequality ($\lambda_2=0$)\\
+$+$ & $-$ & Inequality ($\lambda_2=0$)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Before requiring $N(+)=+$, there are three ordered interpretation pairs under equality and six under inequality. After applying the continuation restriction, there is one equality pair and there are two inequality pairs (Table~\ref{tab:interpretations}). The corresponding counts are
+\begin{align*}
+\text{Before the continuation restriction:}\quad &15(2\cdot3+2\cdot6)=270,\\
+\text{After the continuation restriction:}\quad &|t_4|=15(2\cdot1+2\cdot2)=90.
+\end{align*}
+Factoring the numerator and denominator, the combinatorial continuation proportion is
+\[
+\frac{3^2\cdot10}{3^3\cdot10}
+=\frac{3^2}{3^3}
+=3^{2-3}
+=3^{-1}
+=\frac{1}{3}.
+\]
+One third of the enumerated interpretation configurations meet the restriction. This is not a probability of relationship continuation. The experiment starts from mutual romantic interest, and awareness may influence interpretation. The counting argument assigns no probability weights to awareness configurations or interpretation outcomes.
+
+\subsection{Admissible responses}
+Given $N(+)=+$, the baseline intention in this experiment is a positive response. At $t_4$, responses use the same three categories: positive, neutral, and hesitant or uncertain. The fixed receiving-side component $\lambda_2$ determines whether the AI's recommendation can change the expressed response:
+\begin{itemize}
+\item If $\lambda_2=1$, then $a_2(t_4)=r_2(t_4)$. A positive, neutral, or hesitant recommendation yields a response in that same category. There are $15\cdot2\cdot1=30$ admissible interpretation configurations in this branch.
+\item If $\lambda_2=0$, the human retains the baseline positive response, $a_2(t_4)=+$. The original definition of coupling then requires $r_2(t_4)\ne +$. There are $15\cdot2\cdot2=60$ admissible interpretation configurations in this branch, with one distinct human response each.
+\end{itemize}
+Counting distinct human response categories for each admissible interpretation configuration gives
+\[
+30\cdot3+60\cdot1=150.
+\]
+This count does not distinguish different recommendations that leave the same human response unchanged. It is a combinatorial count for one direction, before imposing reachability from $t_2$, not a probability or a prediction of which response occurs. The reverse direction uses the same rules with $\lambda_1$, $r_1(t_4)$, and $a_1(t_4)$.
+
+Awareness influences the AI's reasoning; the experiment does not specify which recommendation it produces from a given interpretation or objective. In this response model, $\lambda$ determines whether AI-generated strategic friction enters human behavior: a neutral or hesitant recommendation can replace a baseline positive response in the coupled branch, but not in the branch that retains the baseline response. In particular, even agreement on a positive interpretation does not require the AI to recommend a positive response.
+
+\section{Recursive structure}
+The framework in Section~\ref{sec:response} can be reused for later messages, responses, and dates. Each response conveyed to the other human becomes new information for the opposing human--AI pair. Its expressed content can be treated as the next $K$ when it fits the three categories, and the receiving pair can interpret it and respond in turn. Later dates can also provide new information for the next application of the framework.
+
+Different responses can lead to different subsequent interpretations and responses. A distortion introduced in one turn may shape the next turn's information, so successive distortions could accumulate; the experiment does not show whether they instead disappear or stabilize. Repeated branching may yield fractal-like complexity, but no self-similarity, scaling law, or formal fractal property has been established. The preliminary experiment stops at the single response layer; it does not enumerate multi-turn trajectories.
+
+\section{Conclusion}
+Within the constructed model, adding an intelligent adviser to a cooperative relationship creates a way for individual optimization to interfere with a shared objective without malicious intent. The initiation rules show both sides of the intervention: when both humans are unaware, an aware adviser can break mutual silence by recommending contact. The response rules show how assistance can introduce a different problem: a cautious recommendation can replace a positive reply even though both humans are genuinely interested and share the goal of forming a relationship. An adviser can therefore remove a communication obstacle while also creating mechanisms that alter how the relationship develops.
+
+These are theoretical possibilities under the stated rules, not universal or empirically verified claims. The experiment deliberately holds mutual interest, the humans' shared objective, binary awareness within each run, and coupling within each run fixed to isolate the mechanisms under study. It also examines one message direction at a time and restricts the response analysis to positively interpreted positive messages. It assigns no probabilities to the configurations and does not specify payoffs, beliefs, a complete strategy space, or a terminal success criterion for equilibrium analysis.
+
+\clearpage
+\section{Open questions and future research}
+\noindent\textbf{The following questions remain unanswered by this experiment.}
+\medskip
+
+\begin{enumerate}
+\item What happens when $\lambda$ becomes time-dependent, $\lambda(t)$?
+\item How does recursive awareness change the configuration space and strategic outcomes?
+\item How do different AI objective functions $O_{Y_1}$ and $O_{Y_2}$ influence collective success?
+\item How should actual probability distributions be assigned to interpretation and response configurations?
+\item Under what conditions does AI assistance improve or reduce relationship success compared with an unassisted relationship?
+\item Can strategic distortions accumulate, disappear, or stabilize over successive interactions?
+\item Does the recursive structure exhibit mathematical invariants, convergence, equilibria, or genuine fractal properties?
+\item Can an optimal collective strategy be derived?
+\item Can the model generalize to other cooperative human systems?
+\end{enumerate}
+
+One possible future representation of recursive awareness assigns each entity a depth $d_p\in\{0,1,\ldots,n\}$, giving $(n+1)^4$ depth configurations. This count does not specify who knows what about whom or resolve any of the questions above.
+\end{document}
